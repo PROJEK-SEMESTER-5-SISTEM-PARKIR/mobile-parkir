@@ -1,5 +1,5 @@
 class ApiService {
-  static const String serverIp = "192.168.1.16";
+  static const String serverIp = "192.168.1.10";
   static const String serverPort = "8000";
   // Emulator Android: ganti serverIp jadi "10.0.2.2"
 
@@ -25,4 +25,8 @@ class ApiService {
   static String get perpanjangStatus => '$baseUrl/perpanjang/status';
   static String perpanjangBukti(int id) => '$baseUrl/perpanjang/$id/bukti';
   static String perpanjangItem(int id) => '$baseUrl/perpanjang/$id';
+
+  // Izin Akses Tamu
+  static String get izinTamu => '$baseUrl/izin-tamu';
+  static String izinTamuItem(int id) => '$baseUrl/izin-tamu/$id';
 }

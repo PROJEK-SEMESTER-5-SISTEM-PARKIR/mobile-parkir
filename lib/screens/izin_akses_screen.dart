@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/dashboard_data.dart';
+import '../services/izin_tamu_service.dart';
 
 class _Warna {
   static const navy = Color(0xFF0B1D33);
@@ -161,9 +162,13 @@ class _IzinAksesScreenState extends State<IzinAksesScreen> {
     }
     setState(() => _mengirim = true);
     try {
-      // TODO: sambungkan ke backend nanti, mis.
-      // await IzinTamuService.kirim(plat: ..., nama: ..., ...);
-      await Future.delayed(const Duration(milliseconds: 600)); // simulasi
+      await IzinTamuService.create(
+        vehicleId: widget.kendaraan.id!,
+        guestName: _nama.text.trim(),
+        guestPhone: '62${_telp.text.trim().replaceFirst(RegExp(r'^0'), '')}',
+        validFrom: _mulai,
+        validUntil: _berakhir,
+      );
       if (!mounted) return;
       _pesan('Izin akses untuk ${_nama.text.trim()} berhasil dibuat.');
       Navigator.of(context).pop(true);
