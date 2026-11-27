@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../models/notifikasi_data.dart';
 import '../services/notifikasi_service.dart';
+import '../services/global_notif_service.dart';
 
 /// Warna mengikuti dashboard_screen.dart.
 class _Warna {
@@ -51,16 +52,19 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
   int? _buzzerSibukId;
   final Map<int, DateTime> _buzzerMulai = {};
   DateTime _diambil = DateTime.now();
-  Timer? _poll;
   Timer? _tick;
+
+  void _onGlobalUpdate(int _) {
+    // Saat GlobalNotifService mendapat data baru, refresh tampilan layar ini
+    _load(silent: true);
+  }
 
   @override
   void initState() {
     super.initState();
     _load();
-    // Ambil data baru tiap 5 detik
-    _poll = Timer.periodic(
-        const Duration(seconds: 5), (_) => _load(silent: true));
+    // Ikut GlobalNotifService — saat ada notif baru, refresh layar ini
+    GlobalNotifService.instance.addListener(_onGlobalUpdate);
     // Hitung mundur lokal tiap detik (permintaan menunggu atau buzzer berjalan)
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
@@ -75,7 +79,7 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
 
   @override
   void dispose() {
-    _poll?.cancel();
+    GlobalNotifService.instance.removeListener(_onGlobalUpdate);
     _tick?.cancel();
     super.dispose();
   }
